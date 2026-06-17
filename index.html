@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guion – Defensa Técnica DevOps</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #1a1a2e;
+    background: #f5f6fa;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 60%, #1a1a2e 100%);
+    color: #fff;
+    padding: 52px 60px 44px;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #a0c4ff;
+    margin-bottom: 10px;
+  }
+  .cover-title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .cover-subtitle {
+    font-size: 14px;
+    color: #c9d6e3;
+    margin-bottom: 32px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item { display: flex; flex-direction: column; gap: 3px; }
+  .cover-meta-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #6fa3cf; }
+  .cover-meta-value { font-size: 13px; font-weight: 600; color: #e8f1fb; }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    background: #fff;
+    border-bottom: 1px solid #dde3ed;
+    padding: 10px 60px;
+    font-size: 12px;
+  }
+  .legend span { display: flex; align-items: center; gap: 7px; }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .dot-tip { background: #f4a261; }
+  .dot-show { background: #2b9348; }
+  .dot-def { background: #4361ee; }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    margin: 28px 60px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    page-break-inside: avoid;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+  }
+  .s1 .section-header { background: #0f3460; }
+  .s2 .section-header { background: #1b4f72; }
+  .s3 .section-header { background: #1a5276; }
+  .s4 .section-header { background: #1f618d; }
+  .s5 .section-header { background: #2874a6; }
+
+  .section-header .badge {
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(255,255,255,.18);
+    border-radius: 20px;
+    padding: 2px 11px;
+  }
+
+  /* ── TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+  }
+  thead th {
+    padding: 8px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #dde3ed;
+    text-align: left;
+  }
+  .th-audio { color: #0f3460; background: #eef3fb; width: 55%; }
+  .th-visual { color: #1a6b33; background: #edfaef; width: 45%; }
+
+  tr { vertical-align: top; }
+  tr:not(:last-child) td { border-bottom: 1px solid #eff2f7; }
+
+  td { padding: 13px 18px; font-size: 13px; line-height: 1.7; }
+  td.audio-col { background: #fff; }
+  td.visual-col { background: #f8fffe; border-left: 1px solid #dde3ed; }
+
+  /* ── INLINE STYLES ── */
+  .stage {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    border-radius: 4px;
+    padding: 1px 8px;
+    margin-bottom: 5px;
+  }
+  .stage-intro   { background: #dbeafe; color: #1e3a8a; }
+  .stage-explain { background: #dcfce7; color: #14532d; }
+  .stage-demo    { background: #fef9c3; color: #713f12; }
+  .stage-reflect { background: #fce7f3; color: #831843; }
+  .stage-close   { background: #ede9fe; color: #3b0764; }
+
+  .tip {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: #92400e;
+    background: #fffbeb;
+    border-left: 3px solid #f59e0b;
+    padding: 4px 9px;
+    border-radius: 0 4px 4px 0;
+  }
+  .code {
+    display: block;
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 7px 10px;
+    margin-top: 6px;
+    white-space: pre;
+    overflow-x: auto;
+    color: #1e293b;
+  }
+  .show-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #166534;
+    background: #dcfce7;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-bottom: 5px;
+  }
+  .show-tag::before { content: "▶"; font-size: 9px; }
+  .defend {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: #1e3a8a;
+    background: #eff6ff;
+    border-left: 3px solid #3b82f6;
+    padding: 4px 9px;
+    border-radius: 0 4px 4px 0;
+  }
+  p { margin-bottom: 6px; }
+  p:last-child { margin-bottom: 0; }
+  ul { padding-left: 16px; }
+  li { margin-bottom: 3px; }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+    padding: 28px 60px 40px;
+  }
+
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    .cover { padding: 36px; }
+    .section { margin: 16px 0 0; box-shadow: none; border: 1px solid #cdd; }
+    .legend { padding: 8px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ PORTADA ══════════════════════ -->
+<div class="cover">
+  <p class="cover-eyebrow">Introducción a Herramientas DevOps · ISY1101 · DUOC UC</p>
+  <h1 class="cover-title">Guion de Defensa Técnica<br>Evaluación Parcial 3 — Presentación (80%)</h1>
+  <p class="cover-subtitle">Pipeline CI/CD completo con AWS ECS (Fargate) + GitHub Actions</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Duración total</span>
+      <span class="cover-meta-value">12 – 14 minutos</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Formato</span>
+      <span class="cover-meta-value">Video / Defensa individual</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Stack principal</span>
+      <span class="cover-meta-value">AWS ECS · Fargate · ECR · GitHub Actions · Docker</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Ponderación</span>
+      <span class="cover-meta-value">80% presentación / 40% semestral</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ LEYENDA ══════════════════════ -->
+<div class="legend">
+  <strong style="font-size:11px;letter-spacing:.5px;margin-right:8px">LEYENDA:</strong>
+  <span><span class="dot dot-tip"></span> Consejo de presentación</span>
+  <span><span class="dot dot-show"></span> Pantalla a mostrar</span>
+  <span><span class="dot dot-def"></span> Argumento de defensa técnica</span>
+</div>
+
+
+<!-- ══════════════════════ SECCIÓN 1 ══════════════════════ -->
+<div class="section s1">
+  <div class="section-header">
+    <span>① Introducción y Contexto</span>
+    <span class="badge">⏱ 1:30 – 2:00 min</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="th-audio">🎙 Audio — Lo que digo</th>
+        <th class="th-visual">🖥 Visual — Lo que muestro en pantalla</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-intro">Apertura</span>
+          <p>Buen día. Soy [tu nombre], estudiante del curso Introducción a Herramientas DevOps. A continuación presentaré mi Evaluación Parcial 3: el diseño, implementación y automatización de un entorno productivo completo en la nube.</p>
+          <div class="tip">💬 Habla despacio y directo desde el principio. Transmite seguridad.</div>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Diapositiva de portada</span>
+          <p>Slide con tu nombre, curso y título del proyecto. Fondo sobrio.</p>
+        </td>
+      </tr>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-explain">Contexto</span>
+          <p>En el mundo profesional, los equipos de desarrollo necesitan entregar software de forma rápida, repetible y sin errores humanos. La práctica DevOps resuelve este problema integrando desarrollo y operaciones a través de automatización. En este proyecto apliqué exactamente esa filosofía.</p>
+          <p>Trabajé con dos herramientas centrales: <strong>Amazon Web Services</strong>, específicamente <strong>ECS con Fargate</strong>, para la orquestación de contenedores, y <strong>GitHub Actions</strong> para la automatización del pipeline de integración y despliegue continuo, conocido como CI/CD.</p>
+          <p>La aplicación desplegada es una <strong>API REST construida en Node.js</strong>, empaquetada como imagen Docker y publicada en Amazon ECR antes de ser gestionada por el clúster.</p>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Diagrama de arquitectura general</span>
+          <p>Flecha de izquierda a derecha mostrando el flujo completo:</p>
+          <p style="font-family:monospace;font-size:12px;background:#f1f5f9;padding:8px;border-radius:4px;margin-top:4px">
+            GitHub Repo → GitHub Actions → Amazon ECR → Amazon ECS (Fargate) → Usuario Final
+          </p>
+          <p style="margin-top:8px">Logos de cada herramienta. Diagrama limpio, sin texto denso.</p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ══════════════════════ SECCIÓN 2 ══════════════════════ -->
+<div class="section s2">
+  <div class="section-header">
+    <span>② Orquestación de Contenedores — AWS ECS con Fargate</span>
+    <span class="badge">⏱ 3:30 – 4:00 min</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="th-audio">🎙 Audio — Lo que digo</th>
+        <th class="th-visual">🖥 Visual — Lo que muestro en pantalla</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-explain">Decisión técnica: ECS vs EKS</span>
+          <p>Antes de entrar a la configuración, quiero justificar por qué elegí <strong>ECS sobre EKS</strong>.</p>
+          <p>EKS, que implementa Kubernetes gestionado, es una plataforma muy poderosa, pero introduce una complejidad operacional considerable: requiere gestionar el plano de control, configurar ingress controllers, manejar RBAC y una curva de aprendizaje significativa.</p>
+          <p>Para este proyecto, donde el objetivo es demostrar el ciclo completo de DevOps de forma eficiente, <strong>ECS ofrece integración nativa con el ecosistema AWS</strong> —IAM, CloudWatch, ECR, ALB— con mucho menos overhead operacional. Esto me permitió enfocarme en el pipeline, en la alta disponibilidad y en la mejora continua.</p>
+          <div class="defend">🔵 Argumento clave: "Elegí ECS porque la eficiencia operacional en un entorno de aprendizaje es más valiosa que la portabilidad que ofrece Kubernetes."</div>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Tabla comparativa ECS vs EKS</span>
+          <p>Tabla simple con columnas: ECS / EKS y filas: Curva de aprendizaje / Integración AWS / Gestión de nodos / Tiempo de setup.</p>
+          <p style="margin-top:8px;font-size:12px;color:#555">Resalta la fila "Integración AWS" en ECS en color verde.</p>
+        </td>
+      </tr>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-explain">Configuración del Clúster</span>
+          <p>Configuré el clúster ECS en modo <strong>Fargate</strong>. Fargate es el motor de cómputo serverless de AWS: no necesito provisionar ni administrar instancias EC2, AWS gestiona toda la infraestructura subyacente. Yo sólo defino los recursos del contenedor y la política.</p>
+          <p>El clúster se llama <code>devops-cluster</code> y está desplegado en la región <code>us-east-1</code>.</p>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Consola AWS → ECS → Clusters</span>
+          <p>Mostrar el clúster <code>devops-cluster</code> en estado ACTIVE con modo Fargate. Hacer zoom en el nombre y el estado.</p>
+        </td>
+      </tr>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-explain">Task Definition</span>
+          <p>La <strong>Task Definition</strong> es el blueprint de mi contenedor. Aquí definí:</p>
+          <ul>
+            <li>La imagen Docker, obtenida desde ECR con el tag del último commit.</li>
+            <li>Recursos: <code>256 CPU units</code> y <code>512 MB</code> de memoria.</li>
+            <li>Variables de entorno de la aplicación.</li>
+            <li>Configuración de logs hacia CloudWatch Logs.</li>
+          </ul>
+          <div class="tip">💬 Muestra la pantalla de la Task Definition en AWS y señala cada campo mientras lo nombras.</div>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Consola AWS → Task Definition</span>
+          <p>Pantalla de Task Definition con los campos visibles: imagen, CPU/memoria, variables de entorno, log driver "awslogs".</p>
+          <pre class="code"># Fragmento del JSON de Task Definition
+{
+  "cpu": "256",
+  "memory": "512",
+  "image": "123456789.dkr.ecr.us-east-1.amazonaws.com/devops-app:latest",
+  "logConfiguration": {
+    "logDriver": "awslogs",
+    "options": {
+      "awslogs-group": "/ecs/devops-app",
+      "awslogs-region": "us-east-1"
+    }
+  }
+}</pre>
+        </td>
+      </tr>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-explain">Alta Disponibilidad</span>
+          <p>Para garantizar <strong>alta disponibilidad</strong>, el servicio ECS tiene configuradas siempre <strong>dos tareas en ejecución</strong> —el parámetro <code>desiredCount: 2</code>— distribuidas en <strong>dos Availability Zones</strong> distintas dentro de us-east-1.</p>
+          <p>Un <strong>Application Load Balancer</strong> distribuye el tráfico entrante entre las tareas activas. Si una tarea falla, ECS la reemplaza automáticamente. Esto elimina el Single Point of Failure: si una zona de disponibilidad cae, la aplicación sigue funcionando desde la otra.</p>
+          <div class="defend">🔵 Argumento clave: "Con dos AZ y un ALB, la aplicación puede perder el 50% de su infraestructura y seguir respondiendo a los usuarios sin intervención manual."</div>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Consola AWS → ECS Service → Tasks</span>
+          <p>Mostrar las 2 tareas en estado RUNNING en diferentes subnets (ej: <code>us-east-1a</code> y <code>us-east-1b</code>).</p>
+          <span class="show-tag" style="margin-top:8px">Diagrama de arquitectura multi-AZ</span>
+          <p>ALB → Subnet 1a (Tarea 1) y Subnet 1b (Tarea 2). Simple y claro.</p>
+        </td>
+      </tr>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-explain">Escalabilidad Automática</span>
+          <p>Para la <strong>escalabilidad horizontal</strong>, configuré una política de Auto Scaling en el servicio ECS. La regla es: si el uso promedio de CPU supera el <strong>70%</strong> durante 2 minutos, ECS lanza nuevas tareas automáticamente. El mínimo son 2 tareas y el máximo 6. Cuando la carga baja, el servicio reduce las tareas para optimizar costos.</p>
+          <p>Esta configuración asegura que la aplicación maneje picos de tráfico sin intervención del equipo.</p>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Consola AWS → Auto Scaling Policy</span>
+          <p>Pantalla con la política configurada: Target = 70% CPU, Min = 2, Max = 6.</p>
+          <span class="show-tag" style="margin-top:8px">CloudWatch → Métricas</span>
+          <p>Gráfico de CPUUtilization del servicio ECS para mostrar que el monitoreo está activo.</p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ══════════════════════ SECCIÓN 3 ══════════════════════ -->
+<div class="section s3">
+  <div class="section-header">
+    <span>③ Automatización del Pipeline CI/CD — GitHub Actions</span>
+    <span class="badge">⏱ 3:30 – 4:00 min</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="th-audio">🎙 Audio — Lo que digo</th>
+        <th class="th-visual">🖥 Visual — Lo que muestro en pantalla</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-explain">Diseño del flujo</span>
+          <p>El pipeline CI/CD es el núcleo de este proyecto. Fue construido con <strong>GitHub Actions</strong> y está organizado en tres jobs secuenciales: <strong>Build → Push → Deploy</strong>.</p>
+          <p>El trigger es un <code>push</code> a la rama <code>main</code>. Cada vez que un desarrollador hace un commit y lo sube al repositorio, el workflow se dispara automáticamente, sin ningún paso manual.</p>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">GitHub → Pestaña "Actions"</span>
+          <p>Mostrar la lista de workflows y el archivo <code>.github/workflows/deploy.yml</code>.</p>
+          <p style="margin-top:8px;font-family:monospace;font-size:11.5px;background:#f1f5f9;padding:8px;border-radius:4px">
+            on:<br>  push:<br>    branches: [main]
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-explain">Job 1 — Build</span>
+          <p>El primer job realiza el <strong>checkout del código</strong>, configura las credenciales de AWS usando el action oficial <code>aws-actions/configure-aws-credentials</code>, se autentica con Amazon ECR y ejecuta el <code>docker build</code>.</p>
+          <p>Importante: etiqueto la imagen con el <strong>hash del commit de Git</strong> (<code>$GITHUB_SHA</code>). Esto me da trazabilidad completa: puedo saber exactamente qué versión del código está corriendo en producción en cualquier momento.</p>
+          <div class="defend">🔵 Argumento clave: "Usar el SHA del commit como tag de imagen es una buena práctica de immutable infrastructure: nunca sobreescribo una imagen existente, lo que facilita rollbacks."</div>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Archivo deploy.yml — Job: build</span>
+          <pre class="code">- name: Build Docker image
+  run: |
+    docker build -t $ECR_REPO:$GITHUB_SHA .
+    docker tag $ECR_REPO:$GITHUB_SHA \
+      $AWS_ACCOUNT.dkr.ecr.us-east-1.amazonaws.com/\
+      devops-app:$GITHUB_SHA</pre>
+        </td>
+      </tr>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-explain">Job 2 — Push a ECR</span>
+          <p>El segundo job publica la imagen construida en <strong>Amazon ECR</strong>, que es el registro privado de contenedores de AWS. Esto separa la fase de construcción del artefacto de su despliegue: en este punto tenemos una imagen lista e inmutable que puede ser usada por ECS.</p>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Archivo deploy.yml — Job: push</span>
+          <pre class="code">- name: Push to ECR
+  run: |
+    docker push \
+    $AWS_ACCOUNT.dkr.ecr.us-east-1.amazonaws.com/\
+    devops-app:$GITHUB_SHA</pre>
+          <span class="show-tag" style="margin-top:8px">Consola AWS → ECR → Repositorio</span>
+          <p>Lista de imágenes con sus tags (hash de commits).</p>
+        </td>
+      </tr>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-explain">Job 3 — Deploy a ECS</span>
+          <p>El tercer job actualiza la Task Definition de ECS con la nueva imagen y ordena al servicio hacer un <strong>rolling update</strong>: ECS levanta nuevas tareas con la versión actualizada antes de terminar las antiguas. Esto garantiza <strong>cero downtime</strong> durante el despliegue.</p>
+          <div class="defend">🔵 Argumento clave: "El rolling update de ECS es una estrategia de despliegue segura porque valida que las nuevas tareas estén healthy antes de matar las antiguas, minimizando el riesgo para el usuario final."</div>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Archivo deploy.yml — Job: deploy</span>
+          <pre class="code">- name: Deploy to ECS
+  run: |
+    aws ecs update-service \
+      --cluster devops-cluster \
+      --service app-service \
+      --force-new-deployment \
+      --region us-east-1</pre>
+        </td>
+      </tr>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-demo">🔴 DEMOSTRACIÓN EN VIVO — Pipeline ejecutándose</span>
+          <p>Voy a mostrar el pipeline en ejecución en tiempo real.</p>
+          <p>Realicé un pequeño cambio en el código —actualicé el mensaje de respuesta de la API— y lo subí a la rama <code>main</code>. Observen la pestaña <strong>Actions</strong> de GitHub: el workflow se disparó automáticamente.</p>
+          <p>Vemos los tres jobs ejecutándose en secuencia: <strong>Build</strong>… <strong>Push</strong>… <strong>Deploy</strong>. El tiempo total de ejecución es de aproximadamente <strong>3 minutos 20 segundos</strong>.</p>
+          <p>Y aquí, en la consola de ECS, confirmo que el servicio está corriendo las nuevas tareas con la imagen actualizada.</p>
+          <div class="tip">💬 Este es el momento más importante del video. Muestra los tres jobs verdes uno a uno. Si no tienes internet en vivo, graba esta parte de antemano y pega el video.</div>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">GitHub Actions → Workflow en ejecución</span>
+          <p>Mostrar los tres jobs con íconos de progreso (spinning) y luego checks verdes ✓.</p>
+          <span class="show-tag" style="margin-top:8px">Logs del Job: Build</span>
+          <p><code>docker build</code> corriendo y finalizando.</p>
+          <span class="show-tag" style="margin-top:8px">Logs del Job: Push</span>
+          <p>Capas de la imagen subiéndose a ECR.</p>
+          <span class="show-tag" style="margin-top:8px">Logs del Job: Deploy</span>
+          <p><code>aws ecs update-service</code> retornando success.</p>
+          <span class="show-tag" style="margin-top:8px">Consola ECS → Tasks</span>
+          <p>Nuevas tareas en estado RUNNING con timestamp reciente.</p>
+          <span class="show-tag" style="margin-top:8px">Navegador → URL de la API</span>
+          <p>El endpoint responde con el mensaje actualizado.</p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ══════════════════════ SECCIÓN 4 ══════════════════════ -->
+<div class="section s4">
+  <div class="section-header">
+    <span>④ Evaluación del Pipeline, Mejoras y Reflexión</span>
+    <span class="badge">⏱ 2:30 – 3:00 min</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="th-audio">🎙 Audio — Lo que digo</th>
+        <th class="th-visual">🖥 Visual — Lo que muestro en pantalla</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-reflect">Análisis de Desempeño</span>
+          <p>Una vez que el pipeline estaba funcionando, analicé su desempeño para identificar cuellos de botella y aplicar mejoras concretas. Detecto tres problemas principales.</p>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">GitHub Actions → Historial de ejecuciones</span>
+          <p>Tabla de ejecuciones mostrando los tiempos del workflow antes y después de las mejoras.</p>
+        </td>
+      </tr>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-reflect">Mejora 1 — Docker Layer Cache</span>
+          <p><strong>Problema:</strong> El paso <code>docker build</code> tomaba <strong>2 minutos 40 segundos</strong> en cada ejecución porque reconstruía todas las capas desde cero, incluyendo la instalación de dependencias de Node.js que no cambian.</p>
+          <p><strong>Solución:</strong> Implementé <strong>Docker layer caching</strong> con el sistema de cache de GitHub Actions (<code>cache-from</code> y <code>cache-to</code>). Ahora las capas que no cambian —como el <code>npm install</code>— se reutilizan entre ejecuciones.</p>
+          <p><strong>Resultado:</strong> El tiempo de build bajó a <strong>45 segundos</strong>. Una mejora del 72%.</p>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Diff del workflow.yml</span>
+          <pre class="code">- name: Build with cache
+  uses: docker/build-push-action@v4
+  with:
+    cache-from: type=gha
+    cache-to: type=gha,mode=max
+    tags: $ECR_URL/devops-app:$GITHUB_SHA</pre>
+          <span class="show-tag" style="margin-top:8px">Comparativa de tiempos</span>
+          <p>Gráfico de barras: Antes 2m40s → Después 45s.</p>
+        </td>
+      </tr>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-reflect">Mejora 2 — Testing automatizado</span>
+          <p><strong>Problema:</strong> El pipeline original pasaba directamente de Build a Deploy sin ningún paso de validación. Código defectuoso podría llegar a producción.</p>
+          <p><strong>Solución:</strong> Agregué un job de <strong>testing</strong> entre Build y Deploy que ejecuta los tests unitarios con <code>npm test</code>. Si los tests fallan, el pipeline se detiene y el despliegue no se realiza. Esto implementa el principio de <em>fail fast</em>.</p>
+          <div class="defend">🔵 Argumento clave: "Un pipeline que no tiene una fase de testing no es CI; es solo automatización de despliegue. Los tests son la puerta de calidad que protege al usuario final."</div>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Diagrama del pipeline mejorado</span>
+          <p>Flujo visual: <strong>Build → Test → Push → Deploy</strong></p>
+          <p>El job "Test" aparece en amarillo/naranja para destacar que es la novedad.</p>
+          <span class="show-tag" style="margin-top:8px">GitHub Actions → Job: test</span>
+          <p>Logs de <code>npm test</code> mostrando los tests pasando.</p>
+        </td>
+      </tr>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-reflect">Mejora 3 — Gestión de secretos</span>
+          <p><strong>Problema:</strong> Las credenciales de AWS —Access Key y Secret Key— estaban definidas directamente en el archivo YAML del workflow. Esto es una <strong>vulnerabilidad de seguridad crítica</strong>: cualquier persona con acceso al repositorio podría ver las credenciales.</p>
+          <p><strong>Solución:</strong> Migré todas las credenciales a <strong>GitHub Secrets</strong>. Estas se inyectan como variables de entorno durante la ejecución y nunca son visibles en los logs ni en el código fuente.</p>
+          <div class="defend">🔵 Argumento clave: "Nunca, bajo ninguna circunstancia, deben existir credenciales en el código fuente. Es el principio de Secrets Management y es estándar en cualquier equipo DevOps profesional."</div>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">GitHub → Settings → Secrets</span>
+          <p>Pantalla de Secrets mostrando las variables configuradas: <code>AWS_ACCESS_KEY_ID</code>, <code>AWS_SECRET_ACCESS_KEY</code>, <code>AWS_REGION</code>. Los valores están ocultos (no se muestran).</p>
+          <pre class="code">env:
+  AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}</pre>
+        </td>
+      </tr>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-reflect">Reflexión final</span>
+          <p>La reflexión central de este proceso es que un pipeline CI/CD no es un producto terminado: es un <strong>proceso vivo que requiere mejora continua</strong>.</p>
+          <p>La filosofía de <em>Kaizen</em> —mejora incremental y constante— es el corazón de DevOps. Cada iteración en el pipeline produjo un sistema más rápido, más seguro y más confiable.</p>
+          <p>En términos concretos: el tiempo total del pipeline bajó de <strong>5 minutos 10 segundos a 2 minutos 40 segundos</strong>, se eliminaron 2 vulnerabilidades de seguridad y se agregó una capa de protección de calidad con los tests.</p>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Tabla comparativa — Antes vs. Después</span>
+          <p>Tabla de 3 columnas: Métrica / Antes / Después.</p>
+          <p style="font-family:monospace;font-size:11.5px;background:#f1f5f9;padding:8px;border-radius:4px;margin-top:4px">
+            Tiempo de pipeline: 5m10s → 2m40s<br>
+            Fase de testing: No → Sí<br>
+            Secretos en código: Sí → No<br>
+            Caching de capas: No → Sí
+          </p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ══════════════════════ SECCIÓN 5 ══════════════════════ -->
+<div class="section s5">
+  <div class="section-header">
+    <span>⑤ Conclusión y Cierre</span>
+    <span class="badge">⏱ 1:00 – 1:30 min</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="th-audio">🎙 Audio — Lo que digo</th>
+        <th class="th-visual">🖥 Visual — Lo que muestro en pantalla</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="audio-col">
+          <span class="stage stage-close">Resumen</span>
+          <p>Para cerrar, en este proyecto demostré competencias integrales en tres áreas clave de DevOps:</p>
+          <p>Primero, en <strong>orquestación de contenedores</strong>: configuré un clúster ECS con Fargate, garantizando alta disponibilidad multi-AZ, escalabilidad automática y monitoreo centralizado con CloudWatch.</p>
+          <p>Segundo, en <strong>automatización CI/CD</strong>: implementé un pipeline completo con GitHub Actions con las etapas Build, Test, Push y Deploy, que lleva cada commit a producción de forma automática y sin downtime.</p>
+          <p>Tercero, en <strong>evaluación y mejora continua</strong>: analicé el desempeño del pipeline, identifiqué problemas reales y apliqué soluciones que mejoraron el rendimiento un 48% y eliminaron vulnerabilidades de seguridad.</p>
+          <p>Estas competencias son directamente aplicables al mundo profesional, donde la velocidad de entrega, la confiabilidad y la seguridad son el estándar, no la excepción.</p>
+          <p style="margin-top:10px"><strong>Muchas gracias por su atención. Quedo disponible para responder preguntas técnicas.</strong></p>
+          <div class="tip">💬 Mantén el contacto visual con la cámara en el cierre. Pausa de 1 segundo antes del "gracias" para dar énfasis.</div>
+        </td>
+        <td class="visual-col">
+          <span class="show-tag">Diapositiva de resumen — 3 columnas</span>
+          <p>Tres bloques paralelos:</p>
+          <p>① <strong>Orquestación</strong> – ECS · Fargate · ALB · Multi-AZ · Auto Scaling</p>
+          <p>② <strong>CI/CD</strong> – GitHub Actions · Build → Test → Push → Deploy · Zero Downtime</p>
+          <p>③ <strong>Mejora Continua</strong> – Docker Cache · Testing · Secrets · –48% tiempo</p>
+          <span class="show-tag" style="margin-top:10px">Diagrama final de arquitectura completa</span>
+          <p>El mismo diagrama de la introducción, pero ahora más detallado con todos los componentes nombrados.</p>
+          <span class="show-tag" style="margin-top:10px">Slide de cierre</span>
+          <p>Nombre del estudiante · Curso ISY1101 · DUOC UC · 2025.</p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<div class="doc-footer">
+  <p>Evaluación Parcial 3 · ISY1101 Introducción a Herramientas DevOps · DUOC UC 2025</p>
+  <p style="margin-top:4px">Guion generado como apoyo a la defensa técnica — adapta los detalles a tu implementación real.</p>
+</div>
+
+</body>
+</html>
